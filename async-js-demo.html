@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Async JS Demo</title>
+</head>
+<body>
+    <button onclick="getData()">Load Data</button>
+    <p id="result"></p>
+
+<script>
+function fetchDataCallback(callback) {
+    setTimeout(() => {
+        callback("Data loaded using Callback");
+    }, 2000);
+}
+
+function fetchDataPromise() {
+    return new Promise((resolve) => {
+        setTimeout(() => {
+            resolve("Data loaded using Promise");
+        }, 2000);
+    });
+}
+
+async function getData() {
+    document.getElementById("result").innerText = "Loading...";
+
+    fetchDataCallback((msg) => {
+        console.log(msg);
+    });
+
+    try {
+        let result = await fetchDataPromise();
+        document.getElementById("result").innerText = result;
+    } catch (error) {
+        console.log(error);
+    } finally {
+        console.log("Finished");
+    }
+}
+</script>
+</body>
+</html>
